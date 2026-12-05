@@ -205,22 +205,23 @@ function updateScroll() {
     const side = ch.dataset.side === "left" ? -1 : 1;
     const text = ch.querySelector(".text-col");
     const art = ch.querySelector(".art-col");
-    // Fade in early, hold through most of the sticky span, soft exit late
-    const vt = mobile
-      ? smooth(0.0, 0.06, t) * (1 - smooth(0.93, 0.999, t))
-      : smooth(0.0, 0.1, t) * (1 - smooth(0.9, 0.995, t));
-    const va = mobile
-      ? smooth(0.01, 0.08, t) * (1 - smooth(0.92, 0.998, t))
-      : smooth(0.02, 0.14, t) * (1 - smooth(0.88, 0.99, t));
-    text.style.opacity = vt;
-    art.style.opacity = va;
     if (mobile) {
-      // Planted at bottom — no drift while held; only ease down as it fades out
-      const leaveT = 1 - vt;
-      const leaveA = 1 - va;
-      text.style.transform = `translateY(${leaveT * 20}px)`;
-      art.style.transform = `translateY(${leaveA * 24}px) scale(${0.97 + va * 0.03})`;
+      // Slide up from below → stay docked at bottom while sticky → slide out down
+      const enterT = smooth(0.0, 0.09, t);
+      const enterA = smooth(0.015, 0.11, t);
+      const exitT = smooth(0.84, 0.97, t);
+      const exitA = smooth(0.82, 0.96, t);
+      const rise = Math.min(innerHeight * 0.28, 160);
+      const drop = Math.min(innerHeight * 0.34, 190);
+      text.style.opacity = enterT < 0.02 ? 0 : 1 - exitT * 0.2;
+      art.style.opacity = enterA < 0.02 ? 0 : 1 - exitA * 0.2;
+      text.style.transform = `translate3d(0, ${(1 - enterT) * rise + exitT * drop}px, 0)`;
+      art.style.transform = `translate3d(0, ${(1 - enterA) * (rise + 18) + exitA * (drop + 16)}px, 0)`;
     } else {
+      const vt = smooth(0.0, 0.1, t) * (1 - smooth(0.9, 0.995, t));
+      const va = smooth(0.02, 0.14, t) * (1 - smooth(0.88, 0.99, t));
+      text.style.opacity = vt;
+      art.style.opacity = va;
       text.style.transform = `translate(${side * (1 - vt) * 160}px, ${(t > 0.5 ? -1 : 1) * (1 - vt) * 30}px) rotate(${side * (1 - vt) * -6}deg)`;
       art.style.transform = `translate(${-side * (1 - va) * 200}px, ${(1 - va) * 40}px) rotate(${-side * (1 - va) * 8}deg) scale(${0.8 + va * 0.2})`;
     }
