@@ -205,15 +205,21 @@ function updateScroll() {
     const side = ch.dataset.side === "left" ? -1 : 1;
     const text = ch.querySelector(".text-col");
     const art = ch.querySelector(".art-col");
-    // Keep copy readable longer while sticky — fade in early, hold, fade out late
-    const vt = smooth(0.0, 0.1, t) * (1 - smooth(0.9, 0.995, t));
-    const va = smooth(0.02, 0.14, t) * (1 - smooth(0.88, 0.99, t));
+    // Fade in early, hold through most of the sticky span, soft exit late
+    const vt = mobile
+      ? smooth(0.0, 0.06, t) * (1 - smooth(0.93, 0.999, t))
+      : smooth(0.0, 0.1, t) * (1 - smooth(0.9, 0.995, t));
+    const va = mobile
+      ? smooth(0.01, 0.08, t) * (1 - smooth(0.92, 0.998, t))
+      : smooth(0.02, 0.14, t) * (1 - smooth(0.88, 0.99, t));
     text.style.opacity = vt;
     art.style.opacity = va;
     if (mobile) {
-      // No sideways slide on mobile; gentle vertical settle only
-      text.style.transform = `translateY(${(1 - vt) * 18}px)`;
-      art.style.transform = `translateY(${(1 - va) * 22}px) scale(${0.94 + va * 0.06})`;
+      // Planted at bottom — no drift while held; only ease down as it fades out
+      const leaveT = 1 - vt;
+      const leaveA = 1 - va;
+      text.style.transform = `translateY(${leaveT * 20}px)`;
+      art.style.transform = `translateY(${leaveA * 24}px) scale(${0.97 + va * 0.03})`;
     } else {
       text.style.transform = `translate(${side * (1 - vt) * 160}px, ${(t > 0.5 ? -1 : 1) * (1 - vt) * 30}px) rotate(${side * (1 - vt) * -6}deg)`;
       art.style.transform = `translate(${-side * (1 - va) * 200}px, ${(1 - va) * 40}px) rotate(${-side * (1 - va) * 8}deg) scale(${0.8 + va * 0.2})`;
