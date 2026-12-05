@@ -192,11 +192,12 @@ body::before {
 @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg) } 50% { transform: translateY(-12px) rotate(2deg) } }
 
 /* ---------- Chapters ---------- */
-.chapter { position: relative; height: 240vh; z-index: 10; }
+.chapter { position: relative; height: 300vh; z-index: 10; }
 .chapter .sticky {
   position: sticky; top: 0; height: 100vh;
   display: grid; grid-template-columns: 1fr minmax(240px, 32vw) 1fr;
-  align-items: center; padding: 100px clamp(14px, 3vw, 48px) 60px; gap: 10px;
+  /* Keep story/images in the lower half so they stay readable under the 3D */
+  align-items: end; padding: 18vh clamp(14px, 3vw, 48px) 12vh; gap: 10px;
   z-index: 10;
 }
 .chapter .text-col,
@@ -334,14 +335,15 @@ body[data-theme="4"] { --accent: #6cff7a;       --bg1: #06260f; --bg2: #19806a; 
   .scroll-hint { font-size: 1.35rem; }
   .b-hero { display: none; }
 
-  /* Order on mobile for every chapter: 3D space → title/story → image */
-  .chapter { height: 220vh; overflow: hidden; }
+  /* Order on mobile: 3D on top → title/story → image (story sits mid/lower) */
+  .chapter { height: 300vh; overflow: hidden; }
   .chapter .sticky {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(22vh, 26vh) auto auto;
-    padding: 72px 14px 28px;
-    gap: 12px;
-    align-content: start;
+    grid-template-rows: minmax(34vh, 40vh) auto auto;
+    padding: 70px 14px 18vh;
+    gap: 10px;
+    align-content: end;
+    align-items: end;
     justify-items: center;
     overflow: hidden;
     width: 100%;

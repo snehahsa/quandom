@@ -205,15 +205,15 @@ function updateScroll() {
     const side = ch.dataset.side === "left" ? -1 : 1;
     const text = ch.querySelector(".text-col");
     const art = ch.querySelector(".art-col");
-    // text slides in from its side; art from the opposite side, with a little stagger
-    const vt = smooth(0.0, 0.2, t) * (1 - smooth(0.84, 1, t));
-    const va = smooth(0.08, 0.28, t) * (1 - smooth(0.82, 0.98, t));
+    // Keep copy readable longer while sticky — fade in early, hold, fade out late
+    const vt = smooth(0.0, 0.1, t) * (1 - smooth(0.9, 0.995, t));
+    const va = smooth(0.02, 0.14, t) * (1 - smooth(0.88, 0.99, t));
     text.style.opacity = vt;
     art.style.opacity = va;
     if (mobile) {
-      // Keep centered on mobile — no sideways slide (avoids horizontal scroll)
-      text.style.transform = `translateY(${(1 - vt) * 28}px)`;
-      art.style.transform = `translateY(${(1 - va) * 36}px) scale(${0.92 + va * 0.08})`;
+      // No sideways slide on mobile; gentle vertical settle only
+      text.style.transform = `translateY(${(1 - vt) * 18}px)`;
+      art.style.transform = `translateY(${(1 - va) * 22}px) scale(${0.94 + va * 0.06})`;
     } else {
       text.style.transform = `translate(${side * (1 - vt) * 160}px, ${(t > 0.5 ? -1 : 1) * (1 - vt) * 30}px) rotate(${side * (1 - vt) * -6}deg)`;
       art.style.transform = `translate(${-side * (1 - va) * 200}px, ${(1 - va) * 40}px) rotate(${-side * (1 - va) * 8}deg) scale(${0.8 + va * 0.2})`;
