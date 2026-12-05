@@ -1,0 +1,1414 @@
+{
+  "title": "Pump.fun graduations \u2014 last 7 UTC days",
+  "note": "Hour bars = coins launched in that UTC hour that graduated within 1 hour. Day total = all graduations that UTC day (any launch age).",
+  "source": "pumpdata.fun",
+  "days": [
+    {
+      "id": "2026-11-28",
+      "label": "Sat, Nov 28",
+      "launched": 37751,
+      "graduated": 812,
+      "rate": 2.15,
+      "hours": [
+        {
+          "hour": 0,
+          "label": "00:00",
+          "launched": 1969,
+          "graduated": 29,
+          "rate": 1.47,
+          "volume_sol": 150340.4
+        },
+        {
+          "hour": 1,
+          "label": "01:00",
+          "launched": 1715,
+          "graduated": 18,
+          "rate": 1.05,
+          "volume_sol": 126884.6
+        },
+        {
+          "hour": 2,
+          "label": "02:00",
+          "launched": 1332,
+          "graduated": 30,
+          "rate": 2.25,
+          "volume_sol": 102859.1
+        },
+        {
+          "hour": 3,
+          "label": "03:00",
+          "launched": 1361,
+          "graduated": 26,
+          "rate": 1.91,
+          "volume_sol": 115499.0
+        },
+        {
+          "hour": 4,
+          "label": "04:00",
+          "launched": 1373,
+          "graduated": 25,
+          "rate": 1.82,
+          "volume_sol": 147639.1
+        },
+        {
+          "hour": 5,
+          "label": "05:00",
+          "launched": 1114,
+          "graduated": 13,
+          "rate": 1.17,
+          "volume_sol": 108598.2
+        },
+        {
+          "hour": 6,
+          "label": "06:00",
+          "launched": 1060,
+          "graduated": 20,
+          "rate": 1.89,
+          "volume_sol": 104438.2
+        },
+        {
+          "hour": 7,
+          "label": "07:00",
+          "launched": 1103,
+          "graduated": 11,
+          "rate": 1.0,
+          "volume_sol": 80930.0
+        },
+        {
+          "hour": 8,
+          "label": "08:00",
+          "launched": 1006,
+          "graduated": 27,
+          "rate": 2.68,
+          "volume_sol": 74392.3
+        },
+        {
+          "hour": 9,
+          "label": "09:00",
+          "launched": 878,
+          "graduated": 17,
+          "rate": 1.94,
+          "volume_sol": 76174.9
+        },
+        {
+          "hour": 10,
+          "label": "10:00",
+          "launched": 1008,
+          "graduated": 18,
+          "rate": 1.79,
+          "volume_sol": 67173.0
+        },
+        {
+          "hour": 11,
+          "label": "11:00",
+          "launched": 1091,
+          "graduated": 21,
+          "rate": 1.92,
+          "volume_sol": 68655.5
+        },
+        {
+          "hour": 12,
+          "label": "12:00",
+          "launched": 1212,
+          "graduated": 20,
+          "rate": 1.65,
+          "volume_sol": 78557.4
+        },
+        {
+          "hour": 13,
+          "label": "13:00",
+          "launched": 1498,
+          "graduated": 23,
+          "rate": 1.54,
+          "volume_sol": 89258.3
+        },
+        {
+          "hour": 14,
+          "label": "14:00",
+          "launched": 1526,
+          "graduated": 36,
+          "rate": 2.36,
+          "volume_sol": 129631.7
+        },
+        {
+          "hour": 15,
+          "label": "15:00",
+          "launched": 1529,
+          "graduated": 37,
+          "rate": 2.42,
+          "volume_sol": 173446.8
+        },
+        {
+          "hour": 16,
+          "label": "16:00",
+          "launched": 1610,
+          "graduated": 37,
+          "rate": 2.3,
+          "volume_sol": 128480.6
+        },
+        {
+          "hour": 17,
+          "label": "17:00",
+          "launched": 2161,
+          "graduated": 38,
+          "rate": 1.76,
+          "volume_sol": 171894.5
+        },
+        {
+          "hour": 18,
+          "label": "18:00",
+          "launched": 2165,
+          "graduated": 20,
+          "rate": 0.92,
+          "volume_sol": 167378.3
+        },
+        {
+          "hour": 19,
+          "label": "19:00",
+          "launched": 2438,
+          "graduated": 26,
+          "rate": 1.07,
+          "volume_sol": 154253.3
+        },
+        {
+          "hour": 20,
+          "label": "20:00",
+          "launched": 2404,
+          "graduated": 36,
+          "rate": 1.5,
+          "volume_sol": 140064.1
+        },
+        {
+          "hour": 21,
+          "label": "21:00",
+          "launched": 2324,
+          "graduated": 45,
+          "rate": 1.94,
+          "volume_sol": 130965.2
+        },
+        {
+          "hour": 22,
+          "label": "22:00",
+          "launched": 2073,
+          "graduated": 38,
+          "rate": 1.83,
+          "volume_sol": 139958.2
+        },
+        {
+          "hour": 23,
+          "label": "23:00",
+          "launched": 1801,
+          "graduated": 48,
+          "rate": 2.67,
+          "volume_sol": 142472.6
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29",
+      "label": "Sun, Nov 29",
+      "launched": 36241,
+      "graduated": 764,
+      "rate": 2.11,
+      "hours": [
+        {
+          "hour": 0,
+          "label": "00:00",
+          "launched": 1615,
+          "graduated": 28,
+          "rate": 1.73,
+          "volume_sol": 124702.5
+        },
+        {
+          "hour": 1,
+          "label": "01:00",
+          "launched": 1494,
+          "graduated": 33,
+          "rate": 2.21,
+          "volume_sol": 140698.4
+        },
+        {
+          "hour": 2,
+          "label": "02:00",
+          "launched": 1369,
+          "graduated": 28,
+          "rate": 2.05,
+          "volume_sol": 94317.3
+        },
+        {
+          "hour": 3,
+          "label": "03:00",
+          "launched": 1297,
+          "graduated": 26,
+          "rate": 2.0,
+          "volume_sol": 121254.6
+        },
+        {
+          "hour": 4,
+          "label": "04:00",
+          "launched": 1224,
+          "graduated": 17,
+          "rate": 1.39,
+          "volume_sol": 79432.9
+        },
+        {
+          "hour": 5,
+          "label": "05:00",
+          "launched": 930,
+          "graduated": 18,
+          "rate": 1.94,
+          "volume_sol": 74813.0
+        },
+        {
+          "hour": 6,
+          "label": "06:00",
+          "launched": 1087,
+          "graduated": 13,
+          "rate": 1.2,
+          "volume_sol": 74212.4
+        },
+        {
+          "hour": 7,
+          "label": "07:00",
+          "launched": 1039,
+          "graduated": 20,
+          "rate": 1.92,
+          "volume_sol": 70760.5
+        },
+        {
+          "hour": 8,
+          "label": "08:00",
+          "launched": 972,
+          "graduated": 18,
+          "rate": 1.85,
+          "volume_sol": 65551.3
+        },
+        {
+          "hour": 9,
+          "label": "09:00",
+          "launched": 1240,
+          "graduated": 11,
+          "rate": 0.89,
+          "volume_sol": 87399.4
+        },
+        {
+          "hour": 10,
+          "label": "10:00",
+          "launched": 1269,
+          "graduated": 13,
+          "rate": 1.02,
+          "volume_sol": 67356.9
+        },
+        {
+          "hour": 11,
+          "label": "11:00",
+          "launched": 1483,
+          "graduated": 15,
+          "rate": 1.01,
+          "volume_sol": 97092.5
+        },
+        {
+          "hour": 12,
+          "label": "12:00",
+          "launched": 1404,
+          "graduated": 22,
+          "rate": 1.57,
+          "volume_sol": 191474.3
+        },
+        {
+          "hour": 13,
+          "label": "13:00",
+          "launched": 1474,
+          "graduated": 30,
+          "rate": 2.04,
+          "volume_sol": 153534.5
+        },
+        {
+          "hour": 14,
+          "label": "14:00",
+          "launched": 1714,
+          "graduated": 37,
+          "rate": 2.16,
+          "volume_sol": 120654
+        },
+        {
+          "hour": 15,
+          "label": "15:00",
+          "launched": 1857,
+          "graduated": 46,
+          "rate": 2.48,
+          "volume_sol": 194138.1
+        },
+        {
+          "hour": 16,
+          "label": "16:00",
+          "launched": 2019,
+          "graduated": 35,
+          "rate": 1.73,
+          "volume_sol": 175960.7
+        },
+        {
+          "hour": 17,
+          "label": "17:00",
+          "launched": 2117,
+          "graduated": 26,
+          "rate": 1.23,
+          "volume_sol": 234200.1
+        },
+        {
+          "hour": 18,
+          "label": "18:00",
+          "launched": 1809,
+          "graduated": 34,
+          "rate": 1.88,
+          "volume_sol": 147474.8
+        },
+        {
+          "hour": 19,
+          "label": "19:00",
+          "launched": 1636,
+          "graduated": 34,
+          "rate": 2.08,
+          "volume_sol": 163374.9
+        },
+        {
+          "hour": 20,
+          "label": "20:00",
+          "launched": 1868,
+          "graduated": 30,
+          "rate": 1.61,
+          "volume_sol": 142236.7
+        },
+        {
+          "hour": 21,
+          "label": "21:00",
+          "launched": 1995,
+          "graduated": 25,
+          "rate": 1.25,
+          "volume_sol": 162441.9
+        },
+        {
+          "hour": 22,
+          "label": "22:00",
+          "launched": 1631,
+          "graduated": 34,
+          "rate": 2.08,
+          "volume_sol": 140703.5
+        },
+        {
+          "hour": 23,
+          "label": "23:00",
+          "launched": 1698,
+          "graduated": 27,
+          "rate": 1.59,
+          "volume_sol": 166757.8
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30",
+      "label": "Mon, Nov 30",
+      "launched": 41208,
+      "graduated": 842,
+      "rate": 2.04,
+      "hours": [
+        {
+          "hour": 0,
+          "label": "00:00",
+          "launched": 1528,
+          "graduated": 26,
+          "rate": 1.7,
+          "volume_sol": 112808.0
+        },
+        {
+          "hour": 1,
+          "label": "01:00",
+          "launched": 1602,
+          "graduated": 19,
+          "rate": 1.19,
+          "volume_sol": 158244.9
+        },
+        {
+          "hour": 2,
+          "label": "02:00",
+          "launched": 1652,
+          "graduated": 28,
+          "rate": 1.69,
+          "volume_sol": 127138.9
+        },
+        {
+          "hour": 3,
+          "label": "03:00",
+          "launched": 1457,
+          "graduated": 28,
+          "rate": 1.92,
+          "volume_sol": 123894.5
+        },
+        {
+          "hour": 4,
+          "label": "04:00",
+          "launched": 1243,
+          "graduated": 26,
+          "rate": 2.09,
+          "volume_sol": 85607.7
+        },
+        {
+          "hour": 5,
+          "label": "05:00",
+          "launched": 1138,
+          "graduated": 35,
+          "rate": 3.08,
+          "volume_sol": 99224.4
+        },
+        {
+          "hour": 6,
+          "label": "06:00",
+          "launched": 1104,
+          "graduated": 19,
+          "rate": 1.72,
+          "volume_sol": 73089.6
+        },
+        {
+          "hour": 7,
+          "label": "07:00",
+          "launched": 1095,
+          "graduated": 14,
+          "rate": 1.28,
+          "volume_sol": 80596.3
+        },
+        {
+          "hour": 8,
+          "label": "08:00",
+          "launched": 1157,
+          "graduated": 19,
+          "rate": 1.64,
+          "volume_sol": 72603.3
+        },
+        {
+          "hour": 9,
+          "label": "09:00",
+          "launched": 1072,
+          "graduated": 14,
+          "rate": 1.31,
+          "volume_sol": 84152.6
+        },
+        {
+          "hour": 10,
+          "label": "10:00",
+          "launched": 1436,
+          "graduated": 8,
+          "rate": 0.56,
+          "volume_sol": 82540.4
+        },
+        {
+          "hour": 11,
+          "label": "11:00",
+          "launched": 1527,
+          "graduated": 21,
+          "rate": 1.38,
+          "volume_sol": 87188.6
+        },
+        {
+          "hour": 12,
+          "label": "12:00",
+          "launched": 1473,
+          "graduated": 19,
+          "rate": 1.29,
+          "volume_sol": 100911.9
+        },
+        {
+          "hour": 13,
+          "label": "13:00",
+          "launched": 1623,
+          "graduated": 23,
+          "rate": 1.42,
+          "volume_sol": 89466.8
+        },
+        {
+          "hour": 14,
+          "label": "14:00",
+          "launched": 1939,
+          "graduated": 39,
+          "rate": 2.01,
+          "volume_sol": 192492
+        },
+        {
+          "hour": 15,
+          "label": "15:00",
+          "launched": 1967,
+          "graduated": 28,
+          "rate": 1.42,
+          "volume_sol": 139059.2
+        },
+        {
+          "hour": 16,
+          "label": "16:00",
+          "launched": 2242,
+          "graduated": 41,
+          "rate": 1.83,
+          "volume_sol": 172061.2
+        },
+        {
+          "hour": 17,
+          "label": "17:00",
+          "launched": 2251,
+          "graduated": 48,
+          "rate": 2.13,
+          "volume_sol": 245120.4
+        },
+        {
+          "hour": 18,
+          "label": "18:00",
+          "launched": 2228,
+          "graduated": 41,
+          "rate": 1.84,
+          "volume_sol": 161692.3
+        },
+        {
+          "hour": 19,
+          "label": "19:00",
+          "launched": 2051,
+          "graduated": 37,
+          "rate": 1.8,
+          "volume_sol": 158247.0
+        },
+        {
+          "hour": 20,
+          "label": "20:00",
+          "launched": 2231,
+          "graduated": 39,
+          "rate": 1.75,
+          "volume_sol": 172878.3
+        },
+        {
+          "hour": 21,
+          "label": "21:00",
+          "launched": 2474,
+          "graduated": 40,
+          "rate": 1.62,
+          "volume_sol": 171390.4
+        },
+        {
+          "hour": 22,
+          "label": "22:00",
+          "launched": 2274,
+          "graduated": 43,
+          "rate": 1.89,
+          "volume_sol": 200083.1
+        },
+        {
+          "hour": 23,
+          "label": "23:00",
+          "launched": 2444,
+          "graduated": 35,
+          "rate": 1.43,
+          "volume_sol": 182724.7
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01",
+      "label": "Tue, Dec 1",
+      "launched": 43149,
+      "graduated": 794,
+      "rate": 1.84,
+      "hours": [
+        {
+          "hour": 0,
+          "label": "00:00",
+          "launched": 2250,
+          "graduated": 20,
+          "rate": 0.89,
+          "volume_sol": 153919.3
+        },
+        {
+          "hour": 1,
+          "label": "01:00",
+          "launched": 1823,
+          "graduated": 31,
+          "rate": 1.7,
+          "volume_sol": 152830.1
+        },
+        {
+          "hour": 2,
+          "label": "02:00",
+          "launched": 1498,
+          "graduated": 20,
+          "rate": 1.34,
+          "volume_sol": 199048.7
+        },
+        {
+          "hour": 3,
+          "label": "03:00",
+          "launched": 1298,
+          "graduated": 11,
+          "rate": 0.85,
+          "volume_sol": 113516.8
+        },
+        {
+          "hour": 4,
+          "label": "04:00",
+          "launched": 1419,
+          "graduated": 17,
+          "rate": 1.2,
+          "volume_sol": 116597.6
+        },
+        {
+          "hour": 5,
+          "label": "05:00",
+          "launched": 1597,
+          "graduated": 23,
+          "rate": 1.44,
+          "volume_sol": 113592.5
+        },
+        {
+          "hour": 6,
+          "label": "06:00",
+          "launched": 1101,
+          "graduated": 22,
+          "rate": 2.0,
+          "volume_sol": 87106.1
+        },
+        {
+          "hour": 7,
+          "label": "07:00",
+          "launched": 1111,
+          "graduated": 20,
+          "rate": 1.8,
+          "volume_sol": 70551.2
+        },
+        {
+          "hour": 8,
+          "label": "08:00",
+          "launched": 1029,
+          "graduated": 26,
+          "rate": 2.53,
+          "volume_sol": 68984.4
+        },
+        {
+          "hour": 9,
+          "label": "09:00",
+          "launched": 1253,
+          "graduated": 16,
+          "rate": 1.28,
+          "volume_sol": 87003.8
+        },
+        {
+          "hour": 10,
+          "label": "10:00",
+          "launched": 1579,
+          "graduated": 10,
+          "rate": 0.63,
+          "volume_sol": 94751.7
+        },
+        {
+          "hour": 11,
+          "label": "11:00",
+          "launched": 1381,
+          "graduated": 11,
+          "rate": 0.8,
+          "volume_sol": 78632.8
+        },
+        {
+          "hour": 12,
+          "label": "12:00",
+          "launched": 1890,
+          "graduated": 24,
+          "rate": 1.27,
+          "volume_sol": 103588.8
+        },
+        {
+          "hour": 13,
+          "label": "13:00",
+          "launched": 1634,
+          "graduated": 32,
+          "rate": 1.96,
+          "volume_sol": 211651.2
+        },
+        {
+          "hour": 14,
+          "label": "14:00",
+          "launched": 3315,
+          "graduated": 35,
+          "rate": 1.06,
+          "volume_sol": 173586.9
+        },
+        {
+          "hour": 15,
+          "label": "15:00",
+          "launched": 1956,
+          "graduated": 33,
+          "rate": 1.69,
+          "volume_sol": 124252.9
+        },
+        {
+          "hour": 16,
+          "label": "16:00",
+          "launched": 1810,
+          "graduated": 26,
+          "rate": 1.44,
+          "volume_sol": 144051.6
+        },
+        {
+          "hour": 17,
+          "label": "17:00",
+          "launched": 2201,
+          "graduated": 22,
+          "rate": 1.0,
+          "volume_sol": 154554.1
+        },
+        {
+          "hour": 18,
+          "label": "18:00",
+          "launched": 2596,
+          "graduated": 43,
+          "rate": 1.66,
+          "volume_sol": 257252.7
+        },
+        {
+          "hour": 19,
+          "label": "19:00",
+          "launched": 1924,
+          "graduated": 27,
+          "rate": 1.4,
+          "volume_sol": 168427.3
+        },
+        {
+          "hour": 20,
+          "label": "20:00",
+          "launched": 1797,
+          "graduated": 29,
+          "rate": 1.61,
+          "volume_sol": 141537.6
+        },
+        {
+          "hour": 21,
+          "label": "21:00",
+          "launched": 1958,
+          "graduated": 28,
+          "rate": 1.43,
+          "volume_sol": 172451.8
+        },
+        {
+          "hour": 22,
+          "label": "22:00",
+          "launched": 1968,
+          "graduated": 28,
+          "rate": 1.42,
+          "volume_sol": 229976.3
+        },
+        {
+          "hour": 23,
+          "label": "23:00",
+          "launched": 2761,
+          "graduated": 47,
+          "rate": 1.7,
+          "volume_sol": 290032.6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02",
+      "label": "Wed, Dec 2",
+      "launched": 40734,
+      "graduated": 756,
+      "rate": 1.86,
+      "hours": [
+        {
+          "hour": 0,
+          "label": "00:00",
+          "launched": 2089,
+          "graduated": 27,
+          "rate": 1.29,
+          "volume_sol": 156690.7
+        },
+        {
+          "hour": 1,
+          "label": "01:00",
+          "launched": 1534,
+          "graduated": 18,
+          "rate": 1.17,
+          "volume_sol": 126276.8
+        },
+        {
+          "hour": 2,
+          "label": "02:00",
+          "launched": 1405,
+          "graduated": 20,
+          "rate": 1.42,
+          "volume_sol": 108893.8
+        },
+        {
+          "hour": 3,
+          "label": "03:00",
+          "launched": 1072,
+          "graduated": 17,
+          "rate": 1.59,
+          "volume_sol": 79019.2
+        },
+        {
+          "hour": 4,
+          "label": "04:00",
+          "launched": 1205,
+          "graduated": 27,
+          "rate": 2.24,
+          "volume_sol": 85309.5
+        },
+        {
+          "hour": 5,
+          "label": "05:00",
+          "launched": 1069,
+          "graduated": 19,
+          "rate": 1.78,
+          "volume_sol": 57011.6
+        },
+        {
+          "hour": 6,
+          "label": "06:00",
+          "launched": 1104,
+          "graduated": 28,
+          "rate": 2.54,
+          "volume_sol": 117998.2
+        },
+        {
+          "hour": 7,
+          "label": "07:00",
+          "launched": 1022,
+          "graduated": 22,
+          "rate": 2.15,
+          "volume_sol": 81325.5
+        },
+        {
+          "hour": 8,
+          "label": "08:00",
+          "launched": 1032,
+          "graduated": 10,
+          "rate": 0.97,
+          "volume_sol": 141347.5
+        },
+        {
+          "hour": 9,
+          "label": "09:00",
+          "launched": 1113,
+          "graduated": 16,
+          "rate": 1.44,
+          "volume_sol": 91120.2
+        },
+        {
+          "hour": 10,
+          "label": "10:00",
+          "launched": 1063,
+          "graduated": 9,
+          "rate": 0.85,
+          "volume_sol": 77109.7
+        },
+        {
+          "hour": 11,
+          "label": "11:00",
+          "launched": 1174,
+          "graduated": 17,
+          "rate": 1.45,
+          "volume_sol": 83380.7
+        },
+        {
+          "hour": 12,
+          "label": "12:00",
+          "launched": 1387,
+          "graduated": 20,
+          "rate": 1.44,
+          "volume_sol": 112832.2
+        },
+        {
+          "hour": 13,
+          "label": "13:00",
+          "launched": 1815,
+          "graduated": 24,
+          "rate": 1.32,
+          "volume_sol": 175101.6
+        },
+        {
+          "hour": 14,
+          "label": "14:00",
+          "launched": 2124,
+          "graduated": 23,
+          "rate": 1.08,
+          "volume_sol": 168726.3
+        },
+        {
+          "hour": 15,
+          "label": "15:00",
+          "launched": 1813,
+          "graduated": 34,
+          "rate": 1.88,
+          "volume_sol": 236503.0
+        },
+        {
+          "hour": 16,
+          "label": "16:00",
+          "launched": 2290,
+          "graduated": 34,
+          "rate": 1.48,
+          "volume_sol": 173929.9
+        },
+        {
+          "hour": 17,
+          "label": "17:00",
+          "launched": 2185,
+          "graduated": 32,
+          "rate": 1.46,
+          "volume_sol": 216215.8
+        },
+        {
+          "hour": 18,
+          "label": "18:00",
+          "launched": 2207,
+          "graduated": 31,
+          "rate": 1.4,
+          "volume_sol": 183417.6
+        },
+        {
+          "hour": 19,
+          "label": "19:00",
+          "launched": 2099,
+          "graduated": 22,
+          "rate": 1.05,
+          "volume_sol": 150489.7
+        },
+        {
+          "hour": 20,
+          "label": "20:00",
+          "launched": 2239,
+          "graduated": 26,
+          "rate": 1.16,
+          "volume_sol": 128412.0
+        },
+        {
+          "hour": 21,
+          "label": "21:00",
+          "launched": 2502,
+          "graduated": 47,
+          "rate": 1.88,
+          "volume_sol": 146913.4
+        },
+        {
+          "hour": 22,
+          "label": "22:00",
+          "launched": 3283,
+          "graduated": 35,
+          "rate": 1.07,
+          "volume_sol": 151105.6
+        },
+        {
+          "hour": 23,
+          "label": "23:00",
+          "launched": 1908,
+          "graduated": 11,
+          "rate": 0.58,
+          "volume_sol": 136446.5
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03",
+      "label": "Thu, Dec 3",
+      "launched": 41294,
+      "graduated": 883,
+      "rate": 2.14,
+      "hours": [
+        {
+          "hour": 0,
+          "label": "00:00",
+          "launched": 2239,
+          "graduated": 39,
+          "rate": 1.74,
+          "volume_sol": 169995.5
+        },
+        {
+          "hour": 1,
+          "label": "01:00",
+          "launched": 1472,
+          "graduated": 21,
+          "rate": 1.43,
+          "volume_sol": 127432.6
+        },
+        {
+          "hour": 2,
+          "label": "02:00",
+          "launched": 1544,
+          "graduated": 19,
+          "rate": 1.23,
+          "volume_sol": 101682.9
+        },
+        {
+          "hour": 3,
+          "label": "03:00",
+          "launched": 1481,
+          "graduated": 21,
+          "rate": 1.42,
+          "volume_sol": 91383.6
+        },
+        {
+          "hour": 4,
+          "label": "04:00",
+          "launched": 1231,
+          "graduated": 19,
+          "rate": 1.54,
+          "volume_sol": 127716.3
+        },
+        {
+          "hour": 5,
+          "label": "05:00",
+          "launched": 1360,
+          "graduated": 15,
+          "rate": 1.1,
+          "volume_sol": 152756.7
+        },
+        {
+          "hour": 6,
+          "label": "06:00",
+          "launched": 1265,
+          "graduated": 19,
+          "rate": 1.5,
+          "volume_sol": 147145.0
+        },
+        {
+          "hour": 7,
+          "label": "07:00",
+          "launched": 1220,
+          "graduated": 21,
+          "rate": 1.72,
+          "volume_sol": 111880.3
+        },
+        {
+          "hour": 8,
+          "label": "08:00",
+          "launched": 2319,
+          "graduated": 20,
+          "rate": 0.86,
+          "volume_sol": 94838.8
+        },
+        {
+          "hour": 9,
+          "label": "09:00",
+          "launched": 1101,
+          "graduated": 20,
+          "rate": 1.82,
+          "volume_sol": 78119.9
+        },
+        {
+          "hour": 10,
+          "label": "10:00",
+          "launched": 1153,
+          "graduated": 13,
+          "rate": 1.13,
+          "volume_sol": 91119.8
+        },
+        {
+          "hour": 11,
+          "label": "11:00",
+          "launched": 1463,
+          "graduated": 14,
+          "rate": 0.96,
+          "volume_sol": 129445.3
+        },
+        {
+          "hour": 12,
+          "label": "12:00",
+          "launched": 1385,
+          "graduated": 17,
+          "rate": 1.23,
+          "volume_sol": 98125.6
+        },
+        {
+          "hour": 13,
+          "label": "13:00",
+          "launched": 1619,
+          "graduated": 33,
+          "rate": 2.04,
+          "volume_sol": 129267.5
+        },
+        {
+          "hour": 14,
+          "label": "14:00",
+          "launched": 1811,
+          "graduated": 16,
+          "rate": 0.88,
+          "volume_sol": 127580.7
+        },
+        {
+          "hour": 15,
+          "label": "15:00",
+          "launched": 1648,
+          "graduated": 24,
+          "rate": 1.46,
+          "volume_sol": 101317.6
+        },
+        {
+          "hour": 16,
+          "label": "16:00",
+          "launched": 2218,
+          "graduated": 38,
+          "rate": 1.71,
+          "volume_sol": 316853.0
+        },
+        {
+          "hour": 17,
+          "label": "17:00",
+          "launched": 2341,
+          "graduated": 46,
+          "rate": 1.96,
+          "volume_sol": 256462.9
+        },
+        {
+          "hour": 18,
+          "label": "18:00",
+          "launched": 2278,
+          "graduated": 40,
+          "rate": 1.76,
+          "volume_sol": 160360.5
+        },
+        {
+          "hour": 19,
+          "label": "19:00",
+          "launched": 1953,
+          "graduated": 38,
+          "rate": 1.95,
+          "volume_sol": 174867.0
+        },
+        {
+          "hour": 20,
+          "label": "20:00",
+          "launched": 1887,
+          "graduated": 47,
+          "rate": 2.49,
+          "volume_sol": 242902.2
+        },
+        {
+          "hour": 21,
+          "label": "21:00",
+          "launched": 2244,
+          "graduated": 34,
+          "rate": 1.52,
+          "volume_sol": 183012.2
+        },
+        {
+          "hour": 22,
+          "label": "22:00",
+          "launched": 2026,
+          "graduated": 41,
+          "rate": 2.02,
+          "volume_sol": 250125.1
+        },
+        {
+          "hour": 23,
+          "label": "23:00",
+          "launched": 2036,
+          "graduated": 33,
+          "rate": 1.62,
+          "volume_sol": 178489.5
+        }
+      ]
+    },
+    {
+      "id": "2026-12-04",
+      "label": "Fri, Dec 4",
+      "launched": 43941,
+      "graduated": 790,
+      "rate": 1.8,
+      "hours": [
+        {
+          "hour": 0,
+          "label": "00:00",
+          "launched": 1952,
+          "graduated": 38,
+          "rate": 1.95,
+          "volume_sol": 136367.0
+        },
+        {
+          "hour": 1,
+          "label": "01:00",
+          "launched": 1799,
+          "graduated": 32,
+          "rate": 1.78,
+          "volume_sol": 169668.5
+        },
+        {
+          "hour": 2,
+          "label": "02:00",
+          "launched": 1690,
+          "graduated": 50,
+          "rate": 2.96,
+          "volume_sol": 156728.5
+        },
+        {
+          "hour": 3,
+          "label": "03:00",
+          "launched": 1991,
+          "graduated": 23,
+          "rate": 1.16,
+          "volume_sol": 150981.6
+        },
+        {
+          "hour": 4,
+          "label": "04:00",
+          "launched": 2119,
+          "graduated": 13,
+          "rate": 0.61,
+          "volume_sol": 132315.2
+        },
+        {
+          "hour": 5,
+          "label": "05:00",
+          "launched": 1299,
+          "graduated": 32,
+          "rate": 2.46,
+          "volume_sol": 129188.1
+        },
+        {
+          "hour": 6,
+          "label": "06:00",
+          "launched": 1221,
+          "graduated": 25,
+          "rate": 2.05,
+          "volume_sol": 113033.9
+        },
+        {
+          "hour": 7,
+          "label": "07:00",
+          "launched": 1452,
+          "graduated": 16,
+          "rate": 1.1,
+          "volume_sol": 90746.8
+        },
+        {
+          "hour": 8,
+          "label": "08:00",
+          "launched": 1189,
+          "graduated": 10,
+          "rate": 0.84,
+          "volume_sol": 74243.9
+        },
+        {
+          "hour": 9,
+          "label": "09:00",
+          "launched": 1243,
+          "graduated": 10,
+          "rate": 0.8,
+          "volume_sol": 76891.8
+        },
+        {
+          "hour": 10,
+          "label": "10:00",
+          "launched": 1344,
+          "graduated": 13,
+          "rate": 0.97,
+          "volume_sol": 81538.6
+        },
+        {
+          "hour": 11,
+          "label": "11:00",
+          "launched": 1469,
+          "graduated": 13,
+          "rate": 0.88,
+          "volume_sol": 91347.4
+        },
+        {
+          "hour": 12,
+          "label": "12:00",
+          "launched": 1294,
+          "graduated": 15,
+          "rate": 1.16,
+          "volume_sol": 103398.7
+        },
+        {
+          "hour": 13,
+          "label": "13:00",
+          "launched": 1136,
+          "graduated": 20,
+          "rate": 1.76,
+          "volume_sol": 101600.8
+        },
+        {
+          "hour": 14,
+          "label": "14:00",
+          "launched": 1810,
+          "graduated": 19,
+          "rate": 1.05,
+          "volume_sol": 127310.3
+        },
+        {
+          "hour": 15,
+          "label": "15:00",
+          "launched": 1795,
+          "graduated": 35,
+          "rate": 1.95,
+          "volume_sol": 158101.8
+        },
+        {
+          "hour": 16,
+          "label": "16:00",
+          "launched": 1872,
+          "graduated": 39,
+          "rate": 2.08,
+          "volume_sol": 169080.6
+        },
+        {
+          "hour": 17,
+          "label": "17:00",
+          "launched": 2414,
+          "graduated": 31,
+          "rate": 1.28,
+          "volume_sol": 205538.4
+        },
+        {
+          "hour": 18,
+          "label": "18:00",
+          "launched": 2445,
+          "graduated": 46,
+          "rate": 1.88,
+          "volume_sol": 200959.9
+        },
+        {
+          "hour": 19,
+          "label": "19:00",
+          "launched": 2544,
+          "graduated": 25,
+          "rate": 0.98,
+          "volume_sol": 143796.7
+        },
+        {
+          "hour": 20,
+          "label": "20:00",
+          "launched": 2479,
+          "graduated": 28,
+          "rate": 1.13,
+          "volume_sol": 163631.8
+        },
+        {
+          "hour": 21,
+          "label": "21:00",
+          "launched": 3188,
+          "graduated": 30,
+          "rate": 0.94,
+          "volume_sol": 177297.9
+        },
+        {
+          "hour": 22,
+          "label": "22:00",
+          "launched": 1985,
+          "graduated": 20,
+          "rate": 1.01,
+          "volume_sol": 136029.2
+        },
+        {
+          "hour": 23,
+          "label": "23:00",
+          "launched": 2211,
+          "graduated": 27,
+          "rate": 1.22,
+          "volume_sol": 215535.0
+        }
+      ]
+    }
+  ]
+}

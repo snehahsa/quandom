@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pump.fun Graduations — Day & Hour</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2f;
+      --line: #243055;
+      --text: #e8eefc;
+      --muted: #90a0c0;
+      --accent: #7c5cff;
+      --good: #3dff9a;
+      --warn: #ffc14d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -10%, #2a1b66 0%, transparent 55%),
+        radial-gradient(700px 400px at 100% 0%, #123b4d 0%, transparent 50%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0 0 22px;
+      line-height: 1.45;
+      max-width: 70ch;
+      font-size: 0.95rem;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    select {
+      appearance: none;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 36px 10px 12px;
+      min-width: 220px;
+      font-size: 0.95rem;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 55%, calc(100% - 11px) 55%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    select:focus { outline: 2px solid color-mix(in srgb, var(--accent) 70%, white); outline-offset: 2px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: color-mix(in srgb, var(--panel) 88%, black);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .card .k { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .card .v { font-size: 1.55rem; font-weight: 750; margin-top: 4px; }
+    .card .v.good { color: var(--good); }
+    .card .v.warn { color: var(--warn); }
+    .panel {
+      background: color-mix(in srgb, var(--panel) 90%, black);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 16px 8px;
+    }
+    .panel h2 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+    .panel p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .chart-wrap { position: relative; height: 380px; }
+    .best {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--good) 35%, var(--line));
+      background: color-mix(in srgb, var(--good) 10%, var(--panel));
+      color: #d7ffe9;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+    .best strong { color: white; }
+    .foot {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    @media (max-width: 720px) {
+      .cards { grid-template-columns: 1fr; }
+      .chart-wrap { height: 300px; }
+      select { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Pump.fun graduations</h1>
+    <p class="sub">Pick a day to see hourly graduated counts in <strong>IST</strong> (UTC+5:30). Bars = coins launched in that hour that graduated within 1h. Also compare day totals across the last 7 days.</p>
+
+    <div class="controls">
+      <label>
+        Day
+        <select id="daySelect"></select>
+      </label>
+      <label>
+        Metric
+        <select id="metricSelect">
+          <option value="graduated">Graduated (count)</option>
+          <option value="rate">Graduation rate (%)</option>
+          <option value="launched">Launched (count)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="k">Day graduated (total)</div><div class="v" id="statGrad">—</div></div>
+      <div class="card"><div class="k">Day launched</div><div class="v" id="statLaunch">—</div></div>
+      <div class="card"><div class="k">Day rate</div><div class="v warn" id="statRate">—</div></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="chartTitle">Hourly graduated (IST)</h2>
+      <p id="chartHint">Bars = graduated within 1 hour of launch, by IST hour</p>
+      <div class="chart-wrap"><canvas id="hourChart"></canvas></div>
+      <div class="best" id="bestHour">—</div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h2>Day-wise graduated totals</h2>
+      <p>All graduations recorded that day (source day buckets; hours shown in IST)</p>
+      <div class="chart-wrap" style="height:260px"><canvas id="dayChart"></canvas></div>
+    </div>
+
+    <p class="foot">Source: pumpdata.fun · All clock times shown in <strong>IST (UTC+5:30)</strong> · Hour metric uses <code>graduated_1h</code> · Day totals use full-day <code>graduated</code></p>
+  </div>
+
+  <script>
+    let DATA = null;
+    let hourChart = null;
+    let dayChart = null;
+
+    const daySelect = document.getElementById("daySelect");
+    const metricSelect = document.getElementById("metricSelect");
+
+    function fmt(n) {
+      return Number(n).toLocaleString("en-US");
+    }
+
+    /** UTC hour 0–23 → IST clock label (UTC+5:30), e.g. 8 → "13:30" */
+    function utcHourToIstLabel(utcHour) {
+      const totalMin = ((utcHour * 60) + (5 * 60 + 30) + (24 * 60)) % (24 * 60);
+      const hh = Math.floor(totalMin / 60);
+      const mm = totalMin % 60;
+      return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+    }
+
+    function utcHourToIstPretty(utcHour) {
+      const totalMin = ((utcHour * 60) + (5 * 60 + 30) + (24 * 60)) % (24 * 60);
+      const hh24 = Math.floor(totalMin / 60);
+      const mm = totalMin % 60;
+      const ampm = hh24 >= 12 ? "PM" : "AM";
+      const hh12 = ((hh24 + 11) % 12) + 1;
+      return `${hh12}:${String(mm).padStart(2, "0")} ${ampm} IST`;
+    }
+
+    function selectedDay() {
+      return DATA.days.find((d) => d.id === daySelect.value);
+    }
+
+    function metricConfig(metric) {
+      if (metric === "rate") {
+        return {
+          key: "rate",
+          label: "Graduation rate (%)",
+          color: "#ffc14d",
+          hint: "Share of that IST hour’s launches that graduated within 1 hour",
+        };
+      }
+      if (metric === "launched") {
+        return {
+          key: "launched",
+          label: "Launched",
+          color: "#5cc8ff",
+          hint: "Coins created in that IST hour",
+        };
+      }
+      return {
+        key: "graduated",
+        label: "Graduated (within 1h)",
+        color: "#7c5cff",
+        hint: "Coins launched in that IST hour that graduated within 1 hour",
+      };
+    }
+
+    function renderCards(day) {
+      document.getElementById("statGrad").textContent = fmt(day.graduated);
+      document.getElementById("statLaunch").textContent = fmt(day.launched);
+      document.getElementById("statRate").textContent = day.rate.toFixed(2) + "%";
+    }
+
+    function renderBest(day, metric) {
+      const key = metricConfig(metric).key;
+      let best = day.hours[0];
+      for (const h of day.hours) {
+        if (h[key] > best[key]) best = h;
+      }
+      document.getElementById("bestHour").innerHTML =
+        `<strong>Best hour on ${day.label}:</strong> ${utcHourToIstPretty(best.hour)}` +
+        ` (${utcHourToIstLabel(best.hour)} IST) — ` +
+        `${fmt(best.graduated)} graduated / ${fmt(best.launched)} launched` +
+        ` (<strong>${best.rate}%</strong> within 1h).`;
+    }
+
+    function renderHourChart(day) {
+      const metric = metricSelect.value;
+      const cfg = metricConfig(metric);
+      // Keep source hour order (maps to 05:30 → 04:30 IST through the day)
+      const hours = [...day.hours].sort((a, b) => a.hour - b.hour);
+      const labels = hours.map((h) => utcHourToIstLabel(h.hour));
+      const values = hours.map((h) => h[cfg.key]);
+      const bestIdx = values.indexOf(Math.max(...values));
+
+      document.getElementById("chartTitle").textContent = `${cfg.label} by IST hour — ${day.label}`;
+      document.getElementById("chartHint").textContent = cfg.hint;
+
+      const colors = values.map((_, i) => (i === bestIdx ? "#3dff9a" : cfg.color));
+
+      if (hourChart) hourChart.destroy();
+      hourChart = new Chart(document.getElementById("hourChart"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: cfg.label,
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 6,
+            maxBarThickness: 28,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title(items) {
+                  const h = hours[items[0].dataIndex];
+                  return utcHourToIstPretty(h.hour);
+                },
+                afterBody(items) {
+                  const h = hours[items[0].dataIndex];
+                  return [
+                    `Launched: ${fmt(h.launched)}`,
+                    `Graduated ≤1h: ${fmt(h.graduated)}`,
+                    `Rate: ${h.rate}%`,
+                  ];
+                },
+              },
+            },
+          },
+          scales: {
+            x: {
+              title: { display: true, text: "Time (IST)", color: "#90a0c0" },
+              ticks: { color: "#90a0c0", maxRotation: 0, autoSkip: true, maxTicksLimit: 12 },
+              grid: { color: "rgba(36,48,85,0.45)" },
+            },
+            y: {
+              beginAtZero: true,
+              ticks: { color: "#90a0c0" },
+              grid: { color: "rgba(36,48,85,0.45)" },
+            },
+          },
+        },
+      });
+      renderBest(day, metric);
+    }
+
+    function renderDayChart() {
+      const labels = DATA.days.map((d) => d.label.replace(", ", "\n"));
+      const values = DATA.days.map((d) => d.graduated);
+      const selected = daySelect.value;
+      const colors = DATA.days.map((d) => (d.id === selected ? "#3dff9a" : "#7c5cff"));
+
+      if (dayChart) dayChart.destroy();
+      dayChart = new Chart(document.getElementById("dayChart"), {
+        type: "bar",
+        data: {
+          labels: DATA.days.map((d) => d.label),
+          datasets: [{
+            label: "Graduated (day total)",
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 8,
+            maxBarThickness: 48,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick(_, elements) {
+            if (!elements.length) return;
+            daySelect.value = DATA.days[elements[0].index].id;
+            refresh();
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterBody(items) {
+                  const d = DATA.days[items[0].dataIndex];
+                  return [`Launched: ${fmt(d.launched)}`, `Rate: ${d.rate}%`];
+                },
+              },
+            },
+          },
+          scales: {
+            x: { ticks: { color: "#90a0c0" }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: "#90a0c0" }, grid: { color: "rgba(36,48,85,0.45)" } },
+          },
+        },
+      });
+    }
+
+    function refresh() {
+      const day = selectedDay();
+      renderCards(day);
+      renderHourChart(day);
+      renderDayChart();
+    }
+
+    async function boot() {
+      const res = await fetch("./data.json");
+      DATA = await res.json();
+      daySelect.innerHTML = DATA.days
+        .map((d) => `<option value="${d.id}">${d.label} — ${fmt(d.graduated)} graduated</option>`)
+        .join("");
+      // default to Saturday Nov 28 (best discussed) if present, else newest
+      const sat = DATA.days.find((d) => d.id === "2026-11-28");
+      daySelect.value = sat ? sat.id : DATA.days[DATA.days.length - 1].id;
+      daySelect.addEventListener("change", refresh);
+      metricSelect.addEventListener("change", refresh);
+      refresh();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
