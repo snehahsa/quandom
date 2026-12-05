@@ -94,8 +94,10 @@ function toStandard(mat) {
   return m;
 }
 
+const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+
 new FBXLoader().load(
-  "/model.fbx",
+  asset("model.fbx"),
   (obj) => {
     obj.traverse((c) => {
       if (c.isMesh) {
@@ -121,7 +123,7 @@ new FBXLoader().load(
   (e) => e.lengthComputable && setProgress(e.loaded / e.total),
   (err) => {
     console.error("FBX failed, using fallback sprite", err);
-    const tex = new THREE.TextureLoader().load("/quandom.png");
+    const tex = new THREE.TextureLoader().load(asset("quandom.png"));
     tex.colorSpace = THREE.SRGBColorSpace;
     const plane = new THREE.Mesh(
       new THREE.PlaneGeometry(3, 3),
