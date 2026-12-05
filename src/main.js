@@ -217,7 +217,7 @@ function updateScroll() {
     currentTheme = theme;
     document.body.dataset.theme = theme;
     hudChapter.textContent = theme === 0 ? "PROLOGUE" : "CHAPTER " + theme;
-    if (theme > 0) spawnSfx(["ZAP!", "POOF!", "KRAKOOM!", "TO THE MOON!"][theme - 1], innerWidth * 0.5, innerHeight * 0.35);
+    if (theme > 0) spawnSfx(["ZAP!", "PFFFFT!", "KRAKOOM!", "BLOCKED!"][theme - 1], innerWidth * 0.5, innerHeight * 0.35);
   }
 
   // finale zone
