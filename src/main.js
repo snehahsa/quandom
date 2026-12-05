@@ -205,12 +205,18 @@ function updateScroll() {
     const text = ch.querySelector(".text-col");
     const art = ch.querySelector(".art-col");
     // text slides in from its side; art from the opposite side, with a little stagger
-    const vt = smooth(0.0, 0.2, t) * (1 - smooth(0.84, 1, t));
-    const va = smooth(0.08, 0.28, t) * (1 - smooth(0.82, 0.98, t));
+    // On mobile, keep content fully readable (no off-screen slide / fade).
+    const mobile = innerWidth < 900;
+    const vt = mobile ? 1 : smooth(0.0, 0.2, t) * (1 - smooth(0.84, 1, t));
+    const va = mobile ? 1 : smooth(0.08, 0.28, t) * (1 - smooth(0.82, 0.98, t));
     text.style.opacity = vt;
-    text.style.transform = `translate(${side * (1 - vt) * 160}px, ${(t > 0.5 ? -1 : 1) * (1 - vt) * 30}px) rotate(${side * (1 - vt) * -6}deg)`;
+    text.style.transform = mobile
+      ? "none"
+      : `translate(${side * (1 - vt) * 160}px, ${(t > 0.5 ? -1 : 1) * (1 - vt) * 30}px) rotate(${side * (1 - vt) * -6}deg)`;
     art.style.opacity = va;
-    art.style.transform = `translate(${-side * (1 - va) * 200}px, ${(1 - va) * 40}px) rotate(${-side * (1 - va) * 8}deg) scale(${0.8 + va * 0.2})`;
+    art.style.transform = mobile
+      ? "none"
+      : `translate(${-side * (1 - va) * 200}px, ${(1 - va) * 40}px) rotate(${-side * (1 - va) * 8}deg) scale(${0.8 + va * 0.2})`;
     if (inView && rect.top < innerHeight * 0.5) theme = i + 1;
     ch.dataset.vis = vis.toFixed(2);
   });
@@ -263,11 +269,11 @@ function tick() {
   const th = Math.max(0, currentTheme);
   const poses = mobile
     ? [
-        { x: 0, y: -0.1, s: 0.8, tiltX: 0.1 },
-        { x: 0, y: 1.25, s: 0.45, tiltX: 0.2 },
-        { x: 0, y: 1.25, s: 0.45, tiltX: -0.2 },
-        { x: 0, y: 1.25, s: 0.45, tiltX: 0.25 },
-        { x: 0, y: 1.25, s: 0.45, tiltX: -0.1 },
+        { x: 0, y: 0.35, s: 0.72, tiltX: 0.08 },
+        { x: 0.85, y: -1.05, s: 0.38, tiltX: 0.15 },
+        { x: -0.85, y: -1.05, s: 0.38, tiltX: -0.15 },
+        { x: 0.85, y: -1.05, s: 0.38, tiltX: 0.2 },
+        { x: -0.85, y: -1.05, s: 0.38, tiltX: -0.1 },
       ]
     : [
         { x: 0, y: 0.05, s: 1.0, tiltX: 0.1 },
@@ -277,7 +283,7 @@ function tick() {
         { x: 0, y: -0.1, s: 1.1, tiltX: -0.15 },
       ];
   let target = poses[Math.min(th, poses.length - 1)];
-  if (finaleActive) target = mobile ? { x: 0, y: 1.9, s: 0.5, tiltX: 0.1 } : { x: 0, y: 1.25, s: 0.62, tiltX: 0.1 };
+  if (finaleActive) target = mobile ? { x: 0, y: -0.55, s: 0.55, tiltX: 0.08 } : { x: 0, y: 1.25, s: 0.62, tiltX: 0.1 };
   const k = Math.min(1, dt * 3);
   chapterPose.x += (target.x - chapterPose.x) * k;
   chapterPose.y += (target.y - chapterPose.y) * k;
