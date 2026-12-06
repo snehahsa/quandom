@@ -236,9 +236,10 @@ body::before {
   text-shadow: 5px 5px 0 var(--ink);
 }
 .caption {
-  background: var(--paper); border: 4px solid var(--ink); padding: 14px 18px; border-radius: 6px;
-  box-shadow: 6px 6px 0 var(--ink); font-size: clamp(0.92rem, 1.15vw, 1.1rem); line-height: 1.4; font-weight: 700;
+  background: var(--paper); border: 4px solid var(--ink); padding: 16px 20px; border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--ink); font-size: clamp(0.95rem, 1.2vw, 1.15rem); line-height: 1.45; font-weight: 700;
   position: relative;
+  overflow: visible;
 }
 .caption::before { content: ""; position: absolute; inset: 5px; border: 2px dashed rgba(18,10,43,.25); pointer-events: none; }
 .caption p + p { margin-top: 8px; }
@@ -378,12 +379,12 @@ body[data-theme="4"] { --accent: #6cff7a;       --bg1: #06260f; --bg2: #19806a; 
     align-items: center;
     text-align: center;
     gap: 6px;
-    max-height: 24vh;
+    max-height: none;
   }
   .chapter .sticky > .art-col {
     order: 2;
     width: 100%;
-    max-width: min(280px, 78vw);
+    max-width: min(260px, 74vw);
   }
 
   .chapter-no { align-self: center; font-size: 1.1rem; padding: 1px 12px; }
@@ -395,15 +396,15 @@ body[data-theme="4"] { --accent: #6cff7a;       --bg1: #06260f; --bg2: #19806a; 
   }
   .chapter-title br { display: none; }
   .caption {
-    font-size: 0.8rem;
-    padding: 8px 10px;
+    font-size: 0.84rem;
+    padding: 12px 14px;
     text-align: left;
     width: 100%;
     max-width: 100%;
     box-shadow: 4px 4px 0 var(--ink);
-    line-height: 1.3;
-    max-height: 18vh;
-    overflow: hidden;
+    line-height: 1.4;
+    max-height: none;
+    overflow: visible;
   }
   .bubble.inline {
     align-self: center;
