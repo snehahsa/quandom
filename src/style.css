@@ -209,8 +209,8 @@ body::before {
 .chapter .sticky {
   position: sticky; top: 0; height: 100vh;
   display: grid; grid-template-columns: 1fr minmax(240px, 32vw) 1fr;
-  /* Keep story/images in the lower half so they stay readable under the 3D */
-  align-items: end; padding: 18vh clamp(14px, 3vw, 48px) 12vh; gap: 10px;
+  /* Keep story/images lower so the 3D stays clear up top */
+  align-items: end; padding: 28vh clamp(14px, 3vw, 48px) 8vh; gap: 10px;
   z-index: 10;
 }
 .chapter .text-col,
@@ -348,7 +348,7 @@ body[data-theme="4"] { --accent: #6cff7a;       --bg1: #06260f; --bg2: #19806a; 
   .scroll-hint { font-size: 1.35rem; }
   .b-hero { display: none; }
 
-  /* Mobile: 3D owns the top; story stack docks at bottom and holds while scrolling */
+  /* Mobile: 3D owns the top; story + photo dock lower while sticky */
   .chapter { height: 360vh; overflow-x: hidden; overflow-y: visible; }
   .chapter .sticky {
     display: flex;
@@ -357,8 +357,8 @@ body[data-theme="4"] { --accent: #6cff7a;       --bg1: #06260f; --bg2: #19806a; 
     align-items: center;
     grid-template-columns: none;
     grid-template-rows: none;
-    /* big empty top for 3D; story lives in the lower band */
-    padding: 52vh 12px max(52px, calc(8px + env(safe-area-inset-bottom, 0px)));
+    /* more top clearance so story/photo sit nearer the bottom */
+    padding: 62vh 12px max(64px, calc(14px + env(safe-area-inset-bottom, 0px)));
     gap: 6px;
     overflow: visible;
     width: 100%;
@@ -378,12 +378,12 @@ body[data-theme="4"] { --accent: #6cff7a;       --bg1: #06260f; --bg2: #19806a; 
     align-items: center;
     text-align: center;
     gap: 6px;
-    max-height: 28vh;
+    max-height: 24vh;
   }
   .chapter .sticky > .art-col {
     order: 2;
     width: 100%;
-    max-width: min(300px, 82vw);
+    max-width: min(280px, 78vw);
   }
 
   .chapter-no { align-self: center; font-size: 1.1rem; padding: 1px 12px; }
@@ -416,7 +416,7 @@ body[data-theme="4"] { --accent: #6cff7a;       --bg1: #06260f; --bg2: #19806a; 
   .art-frame {
     width: 100%;
     max-width: 100%;
-    max-height: min(26vh, 190px);
+    max-height: min(22vh, 170px);
     aspect-ratio: 4 / 3.2;
     box-shadow: 5px 5px 0 var(--ink);
     border-width: 4px;
