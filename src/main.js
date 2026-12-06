@@ -66,17 +66,95 @@ scene.add(sparks);
 /* ---------- Load FBX ---------- */
 const loaderEl = document.getElementById("loader");
 const fillEl = document.getElementById("loader-fill");
+const sheenEl = document.getElementById("loader-sheen");
+const meniscusEl = document.getElementById("loader-meniscus");
+const bubblesEl = document.getElementById("loader-bubbles");
 const pctEl = document.getElementById("loader-pct");
 let model = null;
 let baseScale = 1;
 
-function setProgress(p) {
-  const v = Math.round(Math.min(1, p) * 100);
-  // SVG rect: fill from open rim through round reservoir tip (starts x=30, spans ~340)
-  fillEl.setAttribute("width", String((v / 100) * 340));
+const FLUID_X0 = 30;
+const FLUID_SPAN = 340;
+let loadTarget = 0;
+let loadDisplay = 0;
+let fluidT = 0;
+let fluidRaf = 0;
+let fluidDone = false;
+
+function fluidPath(x, t) {
+  // Viscous blob with rippling top/bottom and a sloshy leading meniscus
+  const top = 16 + Math.sin(t * 2.1) * 1.6;
+  const bot = 84 + Math.cos(t * 1.7) * 1.4;
+  const amp = 6 + Math.sin(t * 2.6) * 2.2;
+  const tip = x + Math.max(4, Math.min(18, 8 + amp));
+  const y1 = 28 + Math.sin(t * 3.3 + 0.4) * amp;
+  const y2 = 50 + Math.cos(t * 2.8) * (amp * 0.85);
+  const y3 = 72 + Math.sin(t * 3.1 + 1.2) * amp;
+  return (
+    `M ${FLUID_X0} ${top} ` +
+    `L ${x - 10} ${top + Math.sin(t * 2.4) * 2} ` +
+    `C ${x + 2} ${y1} ${tip} ${y2} ${x + 2} ${y3} ` +
+    `L ${x - 10} ${bot + Math.cos(t * 2.1) * 2} ` +
+    `L ${FLUID_X0} ${bot} Z`
+  );
+}
+
+function meniscusPath(x, t) {
+  const amp = 6 + Math.sin(t * 2.6) * 2.2;
+  const tip = x + Math.max(4, Math.min(18, 8 + amp));
+  const y1 = 28 + Math.sin(t * 3.3 + 0.4) * amp;
+  const y2 = 50 + Math.cos(t * 2.8) * (amp * 0.85);
+  const y3 = 72 + Math.sin(t * 3.1 + 1.2) * amp;
+  return `M ${x - 8} 22 C ${x + 2} ${y1} ${tip} ${y2} ${x + 2} ${y3}`;
+}
+
+function placeBubbles(x, t) {
+  if (!bubblesEl) return;
+  const nodes = bubblesEl.querySelectorAll("circle");
+  const maxX = Math.max(FLUID_X0 + 8, x - 12);
+  nodes.forEach((c, i) => {
+    const phase = t * (1.1 + i * 0.17) + i * 1.7;
+    const bx = FLUID_X0 + 10 + ((i * 37 + Math.sin(phase) * 10 + t * (8 + i)) % Math.max(12, maxX - FLUID_X0 - 16));
+    const by = 42 + Math.sin(phase * 1.4) * 14 + (i % 3) * 4;
+    const visible = bx < x - 6 && loadDisplay > 0.03;
+    c.setAttribute("cx", bx.toFixed(1));
+    c.setAttribute("cy", by.toFixed(1));
+    c.style.opacity = visible ? "" : "0";
+  });
+}
+
+function tickFluid() {
+  fluidRaf = 0;
+  fluidT += 0.055;
+  // Thick-fluid lag: eases toward target instead of snapping
+  const catchUp = fluidDone ? 0.14 : 0.07;
+  loadDisplay += (loadTarget - loadDisplay) * catchUp;
+  if (Math.abs(loadTarget - loadDisplay) < 0.001) loadDisplay = loadTarget;
+
+  const x = FLUID_X0 + loadDisplay * FLUID_SPAN;
+  const d = fluidPath(x, fluidT);
+  fillEl.setAttribute("d", d);
+  if (sheenEl) sheenEl.setAttribute("d", d);
+  if (meniscusEl) {
+    meniscusEl.setAttribute("d", loadDisplay > 0.02 ? meniscusPath(x, fluidT) : "");
+    meniscusEl.style.opacity = loadDisplay > 0.02 ? "1" : "0";
+  }
+  placeBubbles(x, fluidT);
+
+  const v = Math.round(loadDisplay * 100);
   pctEl.textContent = v + "%";
   const bar = fillEl.closest(".loader-condom");
   if (bar) bar.setAttribute("aria-valuenow", String(v));
+
+  const stillMoving = Math.abs(loadTarget - loadDisplay) > 0.0015 || (!fluidDone && loadDisplay < 0.995);
+  if (stillMoving || !loaderEl.classList.contains("done")) {
+    fluidRaf = requestAnimationFrame(tickFluid);
+  }
+}
+
+function setProgress(p) {
+  loadTarget = Math.min(1, Math.max(0, p));
+  if (!fluidRaf) fluidRaf = requestAnimationFrame(tickFluid);
 }
 
 function toStandard(mat) {
@@ -139,8 +217,10 @@ new FBXLoader().load(
 );
 
 function finishLoading() {
+  fluidDone = true;
   setProgress(1);
-  setTimeout(() => loaderEl.classList.add("done"), 250);
+  // Let the viscous fill catch up + slosh before dismissing
+  setTimeout(() => loaderEl.classList.add("done"), 700);
 }
 
 /* ---------- Scroll state ---------- */

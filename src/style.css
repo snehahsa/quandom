@@ -96,7 +96,23 @@ body::before {
   overflow: visible;
 }
 .condom-fill {
-  transition: width 0.22s ease-out;
+  transition: none;
+}
+.fluid-meniscus {
+  pointer-events: none;
+}
+.fluid-bubbles circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.fluid-bubbles .b1 { animation: fluidBob 1.1s ease-in-out infinite; }
+.fluid-bubbles .b2 { animation: fluidBob 1.4s ease-in-out infinite 0.15s; }
+.fluid-bubbles .b3 { animation: fluidBob 1.25s ease-in-out infinite 0.3s; }
+.fluid-bubbles .b4 { animation: fluidBob 1.55s ease-in-out infinite 0.45s; }
+.fluid-bubbles .b5 { animation: fluidBob 1.2s ease-in-out infinite 0.2s; }
+@keyframes fluidBob {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+  50% { transform: translate(2px, -5px) scale(1.15); opacity: 0.7; }
 }
 
 /* ---------- Header ---------- */
