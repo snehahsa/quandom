@@ -77,14 +77,27 @@ body::before {
 #loader.done { opacity: 0; visibility: hidden; }
 .loader-card {
   background: var(--paper); border: 6px solid var(--ink); border-radius: 18px;
-  padding: 28px 40px; text-align: center; box-shadow: 10px 10px 0 var(--pink);
-  transform: rotate(-2deg); width: min(88vw, 420px);
+  padding: 28px 36px; text-align: center; box-shadow: 10px 10px 0 var(--pink);
+  transform: rotate(-2deg); width: min(92vw, 460px);
 }
 .loader-title { font-family: var(--comic); font-size: 3.5rem; letter-spacing: 3px; color: var(--purple); -webkit-text-stroke: 2px var(--ink); text-shadow: 4px 4px 0 var(--yellow); }
-.loader-sub { font-weight: 900; margin-bottom: 14px; }
-.loader-bar { height: 22px; border: 4px solid var(--ink); border-radius: 12px; overflow: hidden; background: #fff; }
-.loader-bar span { display: block; height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--pink) 0 12px, var(--yellow) 12px 24px); transition: width 0.2s; }
-.loader-pct { font-family: var(--comic); font-size: 1.6rem; margin-top: 6px; }
+.loader-sub { font-weight: 900; margin-bottom: 18px; }
+.loader-pct { font-family: var(--comic); font-size: 1.6rem; margin-top: 10px; }
+
+/* Inflated horizontal condom progress bar */
+.loader-condom {
+  width: 100%;
+  filter: drop-shadow(4px 5px 0 var(--ink));
+}
+.condom-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.condom-fill {
+  transition: width 0.22s ease-out;
+}
 
 /* ---------- Header ---------- */
 #site-header {

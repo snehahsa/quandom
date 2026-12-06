@@ -17,7 +17,78 @@
     <div class="loader-card">
       <div class="loader-title">QUANDOM</div>
       <div class="loader-sub">Waking up the legendary Quandom story…</div>
-      <div class="loader-bar"><span id="loader-fill"></span></div>
+      <div class="loader-condom" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg class="condom-svg" viewBox="0 0 380 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <clipPath id="condom-clip">
+              <!-- rim opening → plump inflated shaft → big round reservoir tip -->
+              <path d="M30 28
+                C 30 18 38 14 48 14
+                H 250
+                C 268 14 278 18 286 28
+                C 298 12 322 8 344 22
+                C 366 36 366 64 344 78
+                C 322 92 298 88 286 72
+                C 278 82 268 86 250 86
+                H 48
+                C 38 86 30 82 30 72
+                Z" />
+            </clipPath>
+            <linearGradient id="latex-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffcfe0" stop-opacity="0.85" />
+              <stop offset="40%" stop-color="#fff4f8" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#e5a9bc" stop-opacity="0.75" />
+            </linearGradient>
+            <pattern id="cum-pat" width="48" height="48" patternUnits="userSpaceOnUse">
+              <rect width="48" height="48" fill="#f7f1e4" />
+              <rect width="48" height="14" fill="#ffffff" />
+              <rect y="14" width="48" height="20" fill="#faf6ec" />
+              <ellipse cx="8" cy="16" rx="7" ry="6" fill="#ffffff" />
+              <ellipse cx="24" cy="28" rx="9" ry="7" fill="#fffef8" />
+              <ellipse cx="42" cy="12" rx="6" ry="6" fill="#ffffff" />
+              <ellipse cx="12" cy="38" rx="6" ry="5" fill="#fffdf6" />
+              <ellipse cx="34" cy="36" rx="8" ry="5" fill="#ffffff" />
+              <ellipse cx="40" cy="24" rx="4" ry="3" fill="rgba(255,255,255,0.95)" />
+            </pattern>
+          </defs>
+          <!-- rolled rim ring -->
+          <rect x="4" y="22" width="22" height="56" rx="9" fill="#b8aaa2" stroke="#120a2b" stroke-width="3.5" />
+          <rect x="9" y="28" width="8" height="44" rx="4" fill="#ece4dc" opacity="0.6" />
+          <!-- latex body -->
+          <path d="M30 28
+            C 30 18 38 14 48 14
+            H 250
+            C 268 14 278 18 286 28
+            C 298 12 322 8 344 22
+            C 366 36 366 64 344 78
+            C 322 92 298 88 286 72
+            C 278 82 268 86 250 86
+            H 48
+            C 38 86 30 82 30 72
+            Z"
+            fill="url(#latex-grad)" stroke="#120a2b" stroke-width="3.5" stroke-linejoin="round" />
+          <!-- cum / water fill -->
+          <g clip-path="url(#condom-clip)">
+            <rect id="loader-fill" class="condom-fill" x="30" y="10" width="0" height="80" fill="url(#cum-pat)" />
+          </g>
+          <!-- crisp outline over fill -->
+          <path d="M30 28
+            C 30 18 38 14 48 14
+            H 250
+            C 268 14 278 18 286 28
+            C 298 12 322 8 344 22
+            C 366 36 366 64 344 78
+            C 322 92 298 88 286 72
+            C 278 82 268 86 250 86
+            H 48
+            C 38 86 30 82 30 72
+            Z"
+            fill="none" stroke="#120a2b" stroke-width="3.5" stroke-linejoin="round" />
+          <!-- glossy latex highlight -->
+          <path d="M48 26 H 248 C 262 24 274 26 282 34" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="6" stroke-linecap="round" />
+          <ellipse cx="336" cy="42" rx="10" ry="7" fill="rgba(255,255,255,0.35)" />
+        </svg>
+      </div>
       <div class="loader-pct" id="loader-pct">0%</div>
     </div>
   </div>
@@ -81,7 +152,7 @@
         <div class="col art-col">
           <div class="art-frame tilt-a">
             <div class="art-blank">
-              <img class="filled" src="./panels/ch1.jpg" alt="QUANDOM awakens from a foil wrapper" width="1152" height="864" loading="lazy" />
+              <img class="filled" src="./panels/ch1.jpg" alt="QUANDOM awakens from a foil wrapper" width="900" height="675" loading="lazy" />
             </div>
             <div class="sfx s1">ZAP!</div>
           </div>
@@ -96,7 +167,7 @@
         <div class="col art-col">
           <div class="art-frame tilt-b">
             <div class="art-blank">
-              <img class="filled" src="./panels/ch2.jpg" alt="Leak Lord pokes holes in weak security" width="1152" height="864" loading="lazy" />
+              <img class="filled" src="./panels/ch2.jpg" alt="Leak Lord pokes holes in weak security" width="900" height="675" loading="lazy" />
             </div>
             <div class="sfx s2">PFFFFT!</div>
           </div>
@@ -129,7 +200,7 @@
         <div class="col art-col">
           <div class="art-frame tilt-a">
             <div class="art-blank">
-              <img class="filled" src="./panels/ch3.jpg" alt="QUANDOM’s foil shield stops the needle" width="1152" height="864" loading="lazy" />
+              <img class="filled" src="./panels/ch3.jpg" alt="QUANDOM’s foil shield stops the needle" width="900" height="675" loading="lazy" />
             </div>
             <div class="sfx s3">KRAKOOM!</div>
           </div>
@@ -144,7 +215,7 @@
         <div class="col art-col">
           <div class="art-frame tilt-b">
             <div class="art-blank">
-              <img class="filled" src="./panels/ch4.jpg" alt="QUANDOM stays sealed and blocks future penetrations" width="1152" height="864" loading="lazy" />
+              <img class="filled" src="./panels/ch4.jpg" alt="QUANDOM stays sealed and blocks future penetrations" width="900" height="675" loading="lazy" />
             </div>
             <div class="sfx s4">BLOCKED!</div>
           </div>

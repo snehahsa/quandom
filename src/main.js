@@ -72,8 +72,11 @@ let baseScale = 1;
 
 function setProgress(p) {
   const v = Math.round(Math.min(1, p) * 100);
-  fillEl.style.width = v + "%";
+  // SVG rect: fill from open rim through round reservoir tip (starts x=30, spans ~340)
+  fillEl.setAttribute("width", String((v / 100) * 340));
   pctEl.textContent = v + "%";
+  const bar = fillEl.closest(".loader-condom");
+  if (bar) bar.setAttribute("aria-valuenow", String(v));
 }
 
 function toStandard(mat) {
