@@ -280,8 +280,8 @@ function tick() {
   const th = Math.max(0, currentTheme);
   const poses = mobile
     ? [
-        // Hero: sit lower so the model clears the QUANDOM title
-        { x: 0, y: -0.85, s: 0.78, tiltX: 0.1 },
+        // Hero (phone): a bit above center so it clears the title without sitting too low
+        { x: 0, y: 0.2, s: 0.78, tiltX: 0.1 },
         { x: 0, y: 1.25, s: 0.45, tiltX: 0.2 },
         { x: 0, y: 1.25, s: 0.45, tiltX: -0.2 },
         { x: 0, y: 1.25, s: 0.45, tiltX: 0.25 },
