@@ -264,7 +264,7 @@ updateScroll();
 /* ---------- Main loop ---------- */
 let lastT = performance.now();
 const t0 = lastT;
-let chapterPose = { x: 0, y: 0, s: 1.15, tiltX: 0 };
+let chapterPose = { x: 0, y: -0.5, s: 1.05, tiltX: 0 };
 
 function tick() {
   const now = performance.now();
@@ -280,14 +280,15 @@ function tick() {
   const th = Math.max(0, currentTheme);
   const poses = mobile
     ? [
-        { x: 0, y: -0.1, s: 0.8, tiltX: 0.1 },
+        // Hero: sit lower so the model clears the QUANDOM title
+        { x: 0, y: -0.85, s: 0.78, tiltX: 0.1 },
         { x: 0, y: 1.25, s: 0.45, tiltX: 0.2 },
         { x: 0, y: 1.25, s: 0.45, tiltX: -0.2 },
         { x: 0, y: 1.25, s: 0.45, tiltX: 0.25 },
         { x: 0, y: 1.25, s: 0.45, tiltX: -0.1 },
       ]
     : [
-        { x: 0, y: 0.05, s: 1.0, tiltX: 0.1 },
+        { x: 0, y: -0.55, s: 0.98, tiltX: 0.1 },
         { x: 0, y: -0.1, s: 1.0, tiltX: 0.25 },
         { x: 0, y: -0.1, s: 1.05, tiltX: -0.25 },
         { x: 0, y: -0.1, s: 1.0, tiltX: 0.3 },

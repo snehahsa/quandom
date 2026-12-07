@@ -80,17 +80,22 @@ body::before {
   padding: 28px 36px; text-align: center; box-shadow: 10px 10px 0 var(--pink);
   transform: rotate(-2deg); width: min(92vw, 460px);
 }
-.loader-title {
+.loader-title-arc {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: -6px 0 4px;
+  overflow: visible;
+}
+.loader-arc-text {
   font-family: var(--comic);
-  font-size: clamp(2.2rem, 8vw, 3.2rem);
-  letter-spacing: 2px;
-  line-height: 1.05;
-  color: var(--pink);
-  -webkit-text-stroke: 2px var(--ink);
+  font-size: 42px;
+  letter-spacing: 1.5px;
+  fill: var(--pink);
+  stroke: var(--ink);
+  stroke-width: 3.5px;
   paint-order: stroke fill;
-  text-shadow: 4px 4px 0 var(--yellow), 7px 7px 0 var(--ink);
-  transform: rotate(-2deg);
-  margin-bottom: 10px;
+  filter: drop-shadow(3px 3px 0 var(--yellow)) drop-shadow(5px 5px 0 var(--ink));
 }
 .loader-sub {
   font-family: var(--comic);
@@ -104,10 +109,11 @@ body::before {
   text-shadow: 2px 2px 0 var(--cyan);
 }
 .loader-sub b {
-  color: var(--purple);
-  -webkit-text-stroke: 1px var(--ink);
+  color: var(--yellow);
+  -webkit-text-stroke: 1.5px var(--ink);
   paint-order: stroke fill;
-  background: linear-gradient(transparent 55%, var(--yellow) 55%);
+  text-shadow: 2px 2px 0 var(--pink);
+  background: none;
 }
 .loader-pct { font-family: var(--comic); font-size: 1.6rem; margin-top: 10px; }
 

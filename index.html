@@ -15,7 +15,14 @@
   <!-- LOADER -->
   <div id="loader">
     <div class="loader-card">
-      <div class="loader-title">Welcome to the club!</div>
+      <svg class="loader-title-arc" viewBox="0 0 420 120" role="img" aria-label="Welcome to the club!">
+        <defs>
+          <path id="welcome-arc" d="M 28 98 Q 210 -18 392 98" fill="none" />
+        </defs>
+        <text class="loader-arc-text">
+          <textPath href="#welcome-arc" xlink:href="#welcome-arc" startOffset="50%" text-anchor="middle">Welcome to the club!</textPath>
+        </text>
+      </svg>
       <div class="loader-sub">Claim your <b>quantum-resistant condom</b> today!</div>
       <div class="loader-condom" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <svg class="condom-svg" viewBox="22 0 356 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
